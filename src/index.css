@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-light-surface font-body text-body-md text-light-on-surface antialiased;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  input[type='date']::-webkit-calendar-picker-indicator,
+  input[type='time']::-webkit-calendar-picker-indicator,
+  input[type='datetime-local']::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    opacity: 0.65;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded border border-light-outline bg-light-surface-card;
+  }
+
+  .field-label {
+    @apply font-label text-label-md text-light-on-surface;
+  }
+
+  .input-base {
+    @apply w-full rounded-sm border border-light-outline-strong bg-light-surface-card px-4 py-2 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-soft-green focus:outline-none focus:ring-2 focus:ring-soft-green disabled:cursor-not-allowed disabled:bg-light-surface-subtle disabled:text-light-on-surface-muted;
+  }
+
+  .select-base {
+    @apply input-base appearance-none bg-[length:16px_16px] bg-[right_12px_center] bg-no-repeat pr-10;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-light-primary px-4 py-2.5 font-label text-label-lg text-light-on-primary transition-colors duration-150 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-green focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-sm border border-light-outline-strong bg-light-surface-card px-4 py-2 font-label text-label-lg text-light-on-surface transition-colors duration-150 hover:border-soft-green hover:bg-soft-green-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-green focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-sm bg-error px-4 py-2.5 font-label text-label-lg text-light-on-primary transition-colors duration-150 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm px-3 py-2 font-label text-label-md text-light-on-surface-variant transition-colors duration-150 hover:bg-light-surface-subtle hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-green disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-icon {
+    @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-light-on-surface-muted transition-colors duration-150 hover:bg-light-surface-subtle hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-soft-green disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-icon-danger {
+    @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-light-on-surface-muted transition-colors duration-150 hover:bg-error-container hover:text-on-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .badge {
+    @apply inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 font-label text-label-md;
+  }
+
+  .badge-water {
+    @apply badge bg-water-container text-on-water-container;
+  }
+
+  .badge-exercise {
+    @apply badge bg-exercise-container text-on-exercise-container;
+  }
+
+  .badge-sleep {
+    @apply badge bg-sleep-container text-on-sleep-container;
+  }
+
+  .badge-neutral {
+    @apply badge bg-light-surface-subtle text-light-on-surface-variant;
+  }
+
+  .badge-success {
+    @apply badge bg-success-container text-on-success-container;
+  }
+
+  .alert-error {
+    @apply flex items-start gap-2 rounded-sm bg-error-container p-3 text-on-error-container;
+  }
+
+  .alert-success {
+    @apply flex items-start gap-2 rounded-sm bg-success-container p-3 text-on-success-container;
+  }
+
+  .table-head {
+    @apply border-b border-light-outline py-2.5 pr-4 text-left font-label text-label-md font-medium text-light-on-surface-variant;
+  }
+
+  .table-cell {
+    @apply border-b border-light-outline py-3 pr-4 align-middle font-body text-body-md text-light-on-surface;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
